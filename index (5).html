@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinza Komal | Digital Universe</title>
+<meta name="description" content="Portfolio of Kinza Komal, BS Information Technology student at The Islamia University of Bahawalpur.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@300;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03030B;--s:#08091B;--p:#A855F7;--k:#EC4899;--b:#38BDF8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:#fff;font:16px/1.7 Inter,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.15}
+h1{font-size:clamp(2.6rem,8vw,5.5rem)}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:2rem;text-shadow:0 0 30px var(--p)}
+a{color:var(--b)}
+.neb,#sky,#fx{position:fixed;inset:0;pointer-events:none}
+#sky{z-index:-1}#fx{z-index:40}
+.neb{z-index:-2;filter:blur(70px);opacity:.4;background:radial-gradient(circle at 15% 25%,var(--p),transparent 35%),radial-gradient(circle at 85% 65%,#1d4ed8,transparent 38%),radial-gradient(circle at 45% 95%,var(--k),transparent 25%);animation:neb 22s ease-in-out infinite alternate}
+@keyframes neb{to{transform:scale(1.25) rotate(8deg)}}
+section{max-width:1080px;margin:auto;padding:110px 22px;position:relative}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:8px;border-radius:40px;background:#08091bb0;backdrop-filter:blur(14px);border:1px solid #a855f766;box-shadow:0 0 24px #a855f733}
+nav a{color:#fff;text-decoration:none;font-size:.85rem;padding:6px 13px;border-radius:30px}
+nav a.on{background:linear-gradient(90deg,var(--p),var(--k))}
+#menu{display:none;background:none;border:0;color:#fff;font:inherit;padding:2px 16px}
+#home{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px}
+#planet{width:100%;height:min(520px,60vh);touch-action:pan-y;cursor:grab}
+.kicker{font-family:Outfit;letter-spacing:.12em;color:var(--b)}
+.sub{font:300 1.35rem Outfit;margin:10px 0}
+.btn{display:inline-block;margin:18px 10px 0 0;padding:12px 24px;border-radius:40px;border:1px solid var(--p);background:#a855f722;color:#fff;font:500 .9rem Inter;text-decoration:none;cursor:pointer;transition:box-shadow .3s,transform .2s}
+.btn:hover{box-shadow:0 0 28px var(--p)}
+.glass{background:linear-gradient(140deg,#ffffff12,#a855f70c);border:1px solid #ffffff22;border-radius:22px;padding:26px;backdrop-filter:blur(8px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{transition:transform .2s,box-shadow .3s;outline-offset:3px}
+.card:hover,.card:focus,.card.open{box-shadow:0 0 36px #a855f788;border-color:var(--p)}
+.card i{font-style:normal;font-size:2.2rem;display:block}
+.card p{max-height:0;opacity:0;overflow:hidden;transition:.5s}
+.card:hover p,.card:focus p,.card.open p,.proj p{max-height:300px;opacity:1}
+.thumb{height:140px;border-radius:14px;margin-bottom:14px;background:conic-gradient(from 0deg,#08091B,var(--p),#08091B,var(--b),#08091B);animation:hue 9s linear infinite}
+@keyframes hue{50%{filter:hue-rotate(60deg)}}
+.line{border-left:2px solid var(--p);margin-left:12px;padding-left:34px;display:grid;gap:24px}
+.line>div{position:relative}
+.line>div::before{content:"";position:absolute;left:-46px;top:28px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--b) 30%,var(--p));box-shadow:0 0 18px var(--p)}
+input,textarea{width:100%;background:#03030bcc;border:1px solid #ffffff33;border-radius:12px;padding:12px;color:#fff;font:inherit;margin-top:4px}
+input:focus,textarea:focus{border-color:var(--b);outline:none;box-shadow:0 0 14px #38bdf855}
+label{display:block;margin-bottom:12px}
+footer{text-align:center;padding:60px 20px}
+footer a{margin:0 8px}
+.mini{width:54px;height:54px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(90deg,var(--p),var(--b),var(--k),var(--p));background-size:200%;animation:spin 6s linear infinite;box-shadow:inset -12px -8px 18px #000a,0 0 26px var(--p)}
+@keyframes spin{to{background-position:200% 0}}
+#top{position:fixed;right:18px;bottom:18px;z-index:30;display:none;margin:0;padding:10px 16px}
+#load{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;font-family:Outfit;transition:opacity .8s;animation:bye 0s 5s forwards}
+@keyframes bye{to{visibility:hidden}}
+@media(max-width:760px){
+#home{grid-template-columns:1fr;text-align:center}#planet{height:340px}
+nav{border-radius:22px;flex-direction:column;align-items:center}
+#menu{display:block}nav a{display:none}nav.show a{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important;scroll-behavior:auto!important}#load{display:none}}
+</style>
+</head>
+<body>
+<div id="load">Opening the universe…</div>
+<div class="neb"></div><canvas id="sky"></canvas><canvas id="fx"></canvas>
+<nav aria-label="Main"><button id="menu" aria-expanded="false">☰ Menu</button></nav>
+
+<main>
+<section id="home">
+ <div class="intro">
+  <p class="kicker">WELCOME TO MY DIGITAL UNIVERSE</p>
+  <h1>Hi, I'm Kinza Komal</h1>
+  <p class="sub">Exploring Technology. Creating Possibilities.</p>
+  <p>I'm a BS Information Technology student passionate about technology, creativity, digital innovation and continuous learning.</p>
+  <a class="btn" href="#about">Explore my universe</a><a class="btn" href="#contact">Contact me</a>
+ </div>
+ <div id="planet" role="img" aria-label="Rotating planet with orbital rings. Drag to spin."></div>
+</section>
+
+<section id="about"><h2>Beyond the stars</h2><div class="glass rv">
+ <p>Hello! I'm Kinza Komal, a BS Information Technology student from Rahim Yar Khan, Pakistan, currently studying at The Islamia University of Bahawalpur.</p><br>
+ <p>I'm interested in exploring modern technology, digital creativity, communication and collaborative learning.</p><br>
+ <p>I believe in improving myself through continuous learning, creative thinking and meaningful experiences.</p>
+</div></section>
+
+<section id="education"><h2>My academic orbit</h2><div class="line"><div class="glass rv">
+ <h3>🎓 Bachelor of Science in Information Technology</h3>
+ <p>The Islamia University of Bahawalpur<br>Currently Studying, Pakistan</p>
+</div></div></section>
+
+<section id="skills"><h2>My tech constellation</h2><div class="grid" id="sk"></div></section>
+<section id="projects"><h2>My cosmic creations</h2><div class="grid" id="pr"></div></section>
+<section id="journey"><h2>My journey through technology</h2><div class="line" id="jr"></div></section>
+
+<section id="contact"><h2>Let's connect across the universe</h2>
+<p style="margin:-1rem 0 2rem">Have an idea, project or opportunity? I'd love to hear from you.</p>
+<div class="grid">
+ <div class="glass rv"><h3>✉️ Kinza Komal</h3>
+  <p><a href="mailto:ma4252327@gmail.com">ma4252327@gmail.com</a><br>Rahim Yar Khan, Pakistan</p>
+  <button class="btn" id="copy">Copy email</button></div>
+ <form class="glass rv" id="form">
+  <label>Full Name<input name="name" required></label>
+  <label>Email Address<input name="email" type="email" required></label>
+  <label>Subject<input name="_subject" required></label>
+  <label>Message<textarea name="message" rows="4" required></textarea></label>
+  <button class="btn">Send message</button>
+  <p id="status" role="status"></p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="mini"></div><p>Designed with creativity by Kinza Komal</p>
+<p><a href="mailto:ma4252327@gmail.com">ma4252327@gmail.com</a></p>
+<p id="fn"></p><p style="opacity:.6">LinkedIn and GitHub links coming soon</p></footer>
+<button class="btn" id="top" aria-label="Back to top">🚀</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const SKILLS=[
+["💻","Digital Tools & Technology","Comfortable working with modern digital applications and technology tools. Interested in exploring new platforms and using digital resources effectively."],
+["💬","Communication & Languages","Expressing ideas clearly and communicating effectively across Urdu and English. Able to share thoughts, exchange information and communicate with others."],
+["🎬","Video Editing & Content Creation","Enjoys transforming raw video clips into clean, polished and engaging content through editing, improving presentation and creating visually appealing results."],
+["🤝","Teamwork & Collaboration","Experienced in coordinating tasks, collaborating with team members and contributing towards shared goals through effective teamwork."],
+/* Kinza: confirm these two before publishing, or delete them */
+["💡","Creative Thinking","Interested in exploring creative approaches, developing fresh ideas and finding effective ways to present information and solve problems."],
+["⏳","Time Management","Focused on organizing tasks, managing responsibilities and maintaining an efficient approach towards completing assigned work."]];
+/* name, description, technologies, image URL, live URL, GitHub URL */
+const PROJECTS=[1,2,3].map(n=>["Project "+n+" (coming soon)","Add a short description of a real project here.","Add technologies","","",""]);
+const JOURNEY=[
+["Academic journey","Studying BS Information Technology at The Islamia University of Bahawalpur."],
+["Digital learning","Exploring modern digital tools and platforms."],
+["Creative interests","Video editing, content creation and fresh ways to present ideas."],
+["Personal development","Improving through continuous learning, communication and teamwork."],
+["Future goals","To keep growing as a technology professional."]];
+
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#sk').innerHTML=SKILLS.map(([i,t,d])=>`<article class="glass card rv" tabindex="0"><i>${i}</i><h3>${t}</h3><p>${d}</p></article>`).join('');
+$('#pr').innerHTML=PROJECTS.map(([n,d,t,img,live,git])=>`<article class="glass card proj rv">${img?`<img class="thumb" src="${img}" alt="${n}" style="width:100%;object-fit:cover;animation:none">`:'<div class="thumb"></div>'}<h3>${n}</h3><p>${d}<br><small>${t}</small><br>${live?`<a href="${live}">Live Demo</a>`:'Live demo soon'} | ${git?`<a href="${git}">GitHub</a>`:'GitHub soon'}</p></article>`).join('');
+$('#jr').innerHTML=JOURNEY.map(([t,d])=>`<div class="glass rv"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* navigation */
+const ids=['home','about','education','skills','projects','journey','contact'],nav=$('nav'),menu=$('#menu');
+const links=ids.map(i=>`<a href="#${i}">${i[0].toUpperCase()+i.slice(1)}</a>`).join('');
+nav.insertAdjacentHTML('beforeend',links);$('#fn').innerHTML=links;
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('show'));
+nav.addEventListener('click',e=>{if(e.target.tagName=='A')nav.classList.remove('show')});
+function onScroll(){let c='home';ids.forEach(i=>{if($('#'+i).getBoundingClientRect().top<innerHeight*.4)c=i});
+if(innerHeight+scrollY>=document.body.scrollHeight-5)c='contact';
+nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash=='#'+c));$('#top').style.display=scrollY>500?'block':'none'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#top').onclick=()=>{for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight,20),i*120);scrollTo({top:0})};
+
+/* reveals, loader, card tilt, magnetic buttons */
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:800,easing:'ease-out'});io.unobserve(e.target)}}));
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+[...$('.intro').children].forEach((el,i)=>el.animate([{opacity:0,filter:'blur(10px)',transform:'translateY(24px)'},{opacity:1,filter:'none',transform:'none'}],{duration:900,delay:900+i*300,fill:'backwards'}))}
+setTimeout(()=>{$('#load').style.opacity=0;$('#load').style.pointerEvents='none'},800);
+document.querySelectorAll('.card,.btn').forEach(el=>{
+el.addEventListener('pointermove',e=>{if(calm||e.pointerType!='mouse')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+el.style.transform=el.matches('.btn')?`translate(${x*10}px,${y*8}px)`:`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`;if(Math.random()<.15)spark(e.clientX,e.clientY,1)});
+el.addEventListener('pointerleave',()=>el.style.transform='')});
+document.querySelectorAll('#sk .card').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('open');c.blur()}));
+
+/* stars and effects */
+const sky=$('#sky'),fx=$('#fx'),s=sky.getContext('2d'),f=fx.getContext('2d');
+let W,H,stars=[],parts=[],rings=[],shots=[],m={x:-999,y:-999};
+function size(){const nw=innerWidth,again=nw!==W;W=sky.width=fx.width=nw;H=sky.height=fx.height=innerHeight;
+if(again)stars=Array.from({length:W<760?160:380},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,p:Math.random()*6,d:Math.random()*.25+.05}))}
+size();addEventListener('resize',size);
+function spark(x,y,n,v=1){if(calm)return;for(let i=0;i<n&&parts.length<400;i++){const a=Math.random()*6.28,q=Math.random()*3*v+.4;parts.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q,l:1,c:['#A855F7','#EC4899','#38BDF8','#fff'][i%4]})}}
+function burst(x,y,n){spark(x,y,n,n>40?2.2:1);if(!calm)rings.push({x,y,r:4,l:1})}
+let down,lastTap=0,hold;
+const start=(x,y)=>{down={x,y,t:Date.now()};m={x,y};hold=setTimeout(()=>{hold=setInterval(()=>rings.push({x:m.x,y:m.y,r:8,l:1}),220)},450)};
+const move=(x,y)=>{m={x,y};spark(x,y,1,.3);if(down&&Math.hypot(x-down.x,y-down.y)>12){clearTimeout(hold);clearInterval(hold)}};
+const end=()=>{clearTimeout(hold);clearInterval(hold);if(!down)return;const dx=m.x-down.x,dy=m.y-down.y,dist=Math.hypot(dx,dy),dt=Date.now()-down.t;
+if(dist<12&&dt<450){const dbl=Date.now()-lastTap<320;burst(m.x,m.y,dbl?90:22);lastTap=Date.now()}
+else if(dist>70&&dt<600&&!calm)shots.push({x:down.x,y:down.y,vx:dx/15,vy:dy/15,l:1});down=null};
+const t0=e=>e.touches[0];
+addEventListener('touchstart',e=>start(t0(e).clientX,t0(e).clientY),{passive:true});
+addEventListener('touchmove',e=>move(t0(e).clientX,t0(e).clientY),{passive:true});
+addEventListener('touchend',end);addEventListener('touchcancel',end);
+addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')start(e.clientX,e.clientY)});
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse')move(e.clientX,e.clientY)});
+addEventListener('pointerup',e=>{if(e.pointerType=='mouse')end()});
+
+function draw(t){
+s.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
+const near=[];
+for(const q of stars){if(!calm){q.x=(q.x+q.d)%W}
+const y=(q.y-scrollY*q.d*.5%H+H)%H,d=Math.hypot(q.x-m.x,y-m.y),push=d<90?(90-d)/4:0,x=q.x+(q.x-m.x)/(d||1)*push;
+s.globalAlpha=calm?.8:.55+.45*Math.sin(t/600+q.p);s.fillStyle='#fff';s.beginPath();s.arc(x,y,q.r+(d<120?1:0),0,6.28);s.fill();
+if(d<140)near.push([x,y])}
+s.globalAlpha=.5;s.strokeStyle='#38BDF8';
+near.forEach((a,i)=>near.slice(i+1).forEach(b=>{if(Math.hypot(a[0]-b[0],a[1]-b[1])<80){s.beginPath();s.moveTo(...a);s.lineTo(...b);s.stroke()}}));
+if(!calm&&Math.random()<.006)shots.push({x:Math.random()*W,y:Math.random()*H/2,vx:9,vy:4,l:1});
+shots=shots.filter(o=>(o.l-=.018)>0);
+for(const o of shots){o.x+=o.vx;o.y+=o.vy;f.globalAlpha=o.l;f.strokeStyle='#fff';f.lineWidth=2;f.beginPath();f.moveTo(o.x,o.y);f.lineTo(o.x-o.vx*7,o.y-o.vy*7);f.stroke()}
+parts=parts.filter(o=>(o.l-=.025)>0);
+for(const o of parts){o.x+=o.vx;o.y+=o.vy;f.globalAlpha=o.l;f.fillStyle=o.c;f.beginPath();f.arc(o.x,o.y,2.4*o.l,0,6.28);f.fill()}
+rings=rings.filter(o=>(o.l-=.025)>0);
+for(const o of rings){o.r+=3;f.globalAlpha=o.l;f.strokeStyle='#A855F7';f.beginPath();f.arc(o.x,o.y,o.r,0,6.28);f.stroke()}
+if(m.x>0){const g=f.createRadialGradient(m.x,m.y,0,m.x,m.y,28);g.addColorStop(0,'#fff9');g.addColorStop(.3,'#a855f755');g.addColorStop(1,'#a855f700');f.globalAlpha=1;f.fillStyle=g;f.fillRect(m.x-28,m.y-28,56,56)}
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+
+/* 3D planet */
+try{
+const box=$('#planet'),R=new THREE.WebGLRenderer({antialias:true,alpha:true}),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100),g=new THREE.Group();
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));box.appendChild(R.domElement);cam.position.z=8;sc.add(g);g.rotation.x=.35;
+const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#3b1d78';x.fillRect(0,0,512,256);
+for(let i=0;i<260;i++){x.fillStyle=['#a855f755','#ec489944','#38bdf844','#08091b55'][i%4];x.beginPath();x.ellipse(Math.random()*512,Math.random()*256,Math.random()*50+8,Math.random()*9+2,0,0,6.28);x.fill()}
+const mesh=(geo,mat)=>new THREE.Mesh(geo,mat);
+const ball=mesh(new THREE.SphereGeometry(1.7,48,48),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:.8}));g.add(ball);
+g.add(mesh(new THREE.SphereGeometry(1.88,48,48),new THREE.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:.18,side:THREE.BackSide,blending:THREE.AdditiveBlending})));
+[[2.5,0x38bdf8,1.4],[2.9,0xec4899,1.75],[3.2,0xa855f7,1.2]].forEach(([r,col,tilt])=>{const o=mesh(new THREE.TorusGeometry(r,.018,8,120),new THREE.MeshBasicMaterial({color:col}));o.rotation.x=tilt;g.add(o)});
+const rocks=Array.from({length:14},(_,i)=>{const o=mesh(new THREE.DodecahedronGeometry(.05+Math.random()*.11),new THREE.MeshStandardMaterial({color:0x9a8fc0}));g.add(o);return{o,a:i*.45,r:2.4+Math.random(),y:Math.random()*2-1}});
+const sun=new THREE.DirectionalLight(0xffffff,1.3);sun.position.set(-4,3,5);sc.add(sun,new THREE.AmbientLight(0x6366f1,.5));
+const fit=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.position.z=w/h<1.1?9.5:8;cam.updateProjectionMatrix()};fit();addEventListener('resize',fit);
+let px=null,py,v=0;
+box.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;box.setPointerCapture(e.pointerId)});
+box.addEventListener('pointermove',e=>{if(px===null)return;v=(e.clientX-px)*.008;g.rotation.y+=v;g.rotation.x+=(e.clientY-py)*.005;px=e.clientX;py=e.clientY});
+['pointerup','pointercancel'].forEach(n=>box.addEventListener(n,()=>px=null));
+(function spin(t=0){if(!calm){ball.rotation.y+=.003;g.rotation.y+=v;v*=.95;g.rotation.z+=(((m.x/W)-.5)*.25-g.rotation.z)*.04;
+rocks.forEach(k=>{const a=k.a+t/4000;k.o.position.set(Math.cos(a)*k.r,k.y+Math.sin(a)*.4,Math.sin(a)*k.r);k.o.rotation.x+=.01})}
+R.render(sc,cam);requestAnimationFrame(spin)})();
+}catch(e){$('#planet').textContent='🪐';$('#planet').style.cssText='font-size:9rem;text-align:center;height:auto'}
+
+/* email */
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('ma4252327@gmail.com');e.target.textContent='Email copied'}catch{e.target.textContent='Copy failed: select the address above'}};
+$('#form').onsubmit=async e=>{e.preventDefault();const F=e.target,out=$('#status'),b=F.querySelector('button');b.disabled=true;out.textContent='Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/ma4252327@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:new FormData(F)}),j=await r.json();
+if(!r.ok||String(j.success)!=='true')throw 0;out.textContent='Message sent. Thank you!';F.reset()}
+catch{out.textContent='Message not sent. Please email ma4252327@gmail.com directly.'}b.disabled=false};
+</script>
+</body>
+</html>
